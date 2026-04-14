@@ -1,9 +1,23 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Weather App</title>
-  </head>
-  <body></body>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+</head>
+
+<body>
+  <div class="home">
+    <form class="weather-search" action="/" method="GET" onsubmit="event.preventDefault()">
+      <h1 class="weather-search__title">Simply Weather</h1>
+      <div class="weather-search__section">
+        <label class="weather-search__label" for="location">Search location</label>
+        <input class="weather-search__input" type="text" name="location" id="location">
+      </div>
+      <button class="weather-search__submit" type="submit">Search</button>
+    </form>
+  </div>
+</body>
+
 </html>

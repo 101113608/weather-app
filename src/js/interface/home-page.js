@@ -1,3 +1,39 @@
+import { removeChildElements } from "../logic/dom-manipulation";
+import { processFormSubmission } from "../logic/form-handling";
+
+function HomePageComponent(containerSelector) {
+  const container = document.querySelector(`${containerSelector}`);
+
+  if (!container) {
+    throw new Error("HomePageComponent Error: Could not find element.");
+  }
+
+  const render = () => {
+    const component = createHomeDiv();
+
+    if (container.hasChildNodes()) {
+      removeChildElements(container);
+    }
+
+    container.append(component);
+    bindEvents();
+
+    return component;
+  };
+
+  const bindEvents = () => {
+    container.addEventListener("submit", (e) => {
+      const location = processFormSubmission(e.target).location;
+      console.log(location);
+      return location;
+    });
+  };
+
+  return {
+    render,
+  };
+}
+
 function createHomeDiv() {
   const div = document.createElement("div");
   div.classList.add("home");
@@ -63,6 +99,7 @@ function createWeatherSearchInput() {
   textInput.setAttribute("type", "text");
   textInput.setAttribute("name", "location");
   textInput.setAttribute("id", "location");
+  textInput.setAttribute("required", "");
   textInput.classList.add("weather-search__input");
 
   return textInput;
@@ -78,4 +115,4 @@ function createWeatherSearchButton() {
   return button;
 }
 
-export { createHomeDiv };
+export { HomePageComponent };

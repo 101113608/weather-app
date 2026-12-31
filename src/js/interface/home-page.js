@@ -1,32 +1,24 @@
-import { removeChildElements } from "../logic/dom-manipulation";
-import { processFormSubmission } from "../logic/form-handling";
+import weatherIcon from "../../images/icons/general-ico/logo-512x512.png";
 
-function HomePageComponent(containerSelector) {
-  const container = document.querySelector(`${containerSelector}`);
+export function HomePageComponent() {
+  let container = null;
 
-  if (!container) {
-    throw new Error("HomePageComponent Error: Could not find element.");
-  }
+  const render = (containerSelector) => {
+    container = containerSelector instanceof Node ? containerSelector : document.querySelector(containerSelector);
 
-  const render = () => {
+    if (!container) {
+      throw new Error("HomePageComponent Error: Missing argument to render component.");
+    }
+
     const component = createHomeDiv();
 
     if (container.hasChildNodes()) {
-      removeChildElements(container);
+      container.replaceChildren();
     }
 
     container.append(component);
-    bindEvents();
 
     return component;
-  };
-
-  const bindEvents = () => {
-    container.addEventListener("submit", (e) => {
-      const location = processFormSubmission(e.target).location;
-      console.log(location);
-      return location;
-    });
   };
 
   return {
@@ -64,9 +56,16 @@ function createWeatherSearchForm() {
 
 function createWeatherSearchTitle() {
   const h1 = document.createElement("h1");
+  const img = document.createElement("img");
 
+  img.classList.add("weather-search__icon");
+  img.setAttribute("src", weatherIcon);
+  img.setAttribute("alt", "weather app logo");
+  img.setAttribute("width", "72");
+  img.setAttribute("height", "72");
+
+  h1.append(img, `Simply Weather`);
   h1.classList.add("weather-search__title");
-  h1.textContent = `Simply Weather`;
 
   return h1;
 }
@@ -114,5 +113,3 @@ function createWeatherSearchButton() {
 
   return button;
 }
-
-export { HomePageComponent };

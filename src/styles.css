@@ -1,3 +1,18 @@
+@font-face {
+  font-family: "quicksand";
+  src: url(fonts/Quicksand-VariableFont_wght.ttf);
+}
+
+:root {
+  --default-font: "quicksand",
+    Arial,
+    Helvetica Neue,
+    Helvetica,
+    sans-serif;
+
+  font-size: 16px;
+}
+
 *,
 *::before,
 *::after {
@@ -9,18 +24,15 @@
   padding: 0;
 }
 
-html {
-  font-size: 16px;
-}
-
 body {
   height: 100svh;
   background-color: #222;
-  font-family:
-    Arial,
-    Helvetica Neue,
-    Helvetica,
-    sans-serif;
+  font-family: var(--default-font);
+}
+
+a:link {
+  text-decoration: none;
+  color: #fff;
 }
 
 .home {
@@ -29,7 +41,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-image: url("images/home-bg.jpeg");
+  background-image: url("images/backgrounds/home-bg.jpeg");
   background-size: cover;
 }
 
@@ -44,7 +56,6 @@ body {
   -moz-border-radius: 20px;
   -ms-border-radius: 20px;
   -o-border-radius: 20px;
-
   display: grid;
   gap: 1.5rem;
   align-items: center;
@@ -54,6 +65,14 @@ body {
   text-align: center;
   font-size: 3rem;
   margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.weather-search__icon {
+  display: inline;
 }
 
 .weather-search__section {

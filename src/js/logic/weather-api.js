@@ -6,7 +6,7 @@ async function getWeather(location) {
     );
 
     if (!response.ok) {
-      throw new Error(response.status);
+      throw new Error(`getWeather error: ${response.status}`);
     }
 
     const json = await response.json();
@@ -14,7 +14,6 @@ async function getWeather(location) {
       searchTerm: json.address,
       searchResult: json.resolvedAddress,
       currentTemp: json.currentConditions.temp,
-      feelsLikeTemp: json.currentConditions.feelslike,
       conditions: json.currentConditions.conditions,
       description: json.description ? json.description : "",
       forecast: json.days,
@@ -26,4 +25,18 @@ async function getWeather(location) {
   }
 }
 
-export { getWeather };
+function validateWeather(weatherObj) {
+  const keys = ['searchTerm', 'searchResult', 'currentTemp', 'feelsLikeTemp', 'conditions', 'description', 'forecast'];
+
+  const missing = Object.keys(weatherObj).filter(key => {
+    return keys.includes(key)
+  }) === 0;
+
+  if (missing) {
+    throw new Error(`validateWeather error: Missing "${missing}"} keys from weatherObj`);
+  }
+
+  return true;
+}
+
+export { getWeather, validateWeather };

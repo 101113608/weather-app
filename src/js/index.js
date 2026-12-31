@@ -1,10 +1,79 @@
 import "../styles.css";
+
 import { HomePageComponent } from "./interface/home-page";
+import { LocationPageComponent } from "./interface/location-page";
 import { getWeather } from "./logic/weather-api";
+import { processFormSubmission } from "./logic/form-handling";
+import { convertToCelsius, convertToFahrenheit } from "./logic/utility";
+
+export let tempMetric = sessionStorage.getItem('tempMetric');
 
 (function () {
-  const homePageComponent = HomePageComponent("body");
-  homePageComponent.render();
+  const body = document.querySelector("body");
+  const homePageComponent = HomePageComponent();
 
-  getWeather("melbourne").then((result) => console.log(result));
+  if (!tempMetric) {
+    tempMetric = "C";
+    sessionStorage.setItem('tempMetric', tempMetric);
+  }
+
+  homePageComponent.render(body);
+
+  body.addEventListener('click', (e) => {
+    if (e.target.closest(".header-logo")) {
+      homePageComponent.render(body);
+    }
+
+    if (e.target.closest('[data-action="temp-metric"]')) {
+      tempMetric = tempMetric === "C" ? "F" : "C";
+      sessionStorage.setItem('tempMetric', tempMetric);
+
+      const tempButton = document.querySelector('[data-action="temp-metric"]');
+      if (!tempButton) {
+        throw new Error("LocationPageComponent Error: Could not find 'temp-metric' button");
+      }
+      tempButton.textContent = `${tempMetric}°`;
+
+      const forecastTemps = document.querySelectorAll(".forecast-card__maxTemp, .forecast-card__minTemp, .location-conditions__degrees");
+
+      const TOTAL_FORECAST_TEMPS = 15;
+
+      if (forecastTemps.length !== TOTAL_FORECAST_TEMPS) {
+        throw new Error("LocationPageComponent Error: Missing a forecast temperature");
+      }
+
+      forecastTemps.forEach(forecast => {
+        let tempInt = forecast.textContent.replace(/[^0-9.-]/g, "");
+        let temp = tempMetric === "C"
+          ? convertToCelsius(tempInt)
+          : convertToFahrenheit(tempInt);
+
+        forecast.textContent = `${temp}°${tempMetric}`;
+      });
+    }
+  });
+
+  body.addEventListener('submit', async (e) => {
+    if (e.target.closest('.weather-search, .header-search-bar')) {
+      const location = processFormSubmission(e.target).location;
+
+      try {
+        const weatherObj = await getWeather(location);
+        console.log(weatherObj);
+        if (weatherObj) {
+          let locationPageComponent = LocationPageComponent();
+          locationPageComponent.render(
+            {
+              containerSelector: "body",
+              weatherObj
+            });
+          return;
+        }
+        throw new Error("HomePageComponent Error: Unable to retrieve weatherObj");
+      } catch (err) {
+        console.error(err);
+      }
+      return;
+    }
+  })
 })();

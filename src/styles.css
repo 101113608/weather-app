@@ -35,6 +35,8 @@ a:link {
   color: #fff;
 }
 
+/* Home Page */
+
 .home {
   height: 100%;
   color: #fff;
@@ -115,4 +117,211 @@ a:link {
 
 .weather-search__submit:hover {
   background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Location Page */
+
+.location {
+  color: #fff;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 1fr 8fr;
+  background-image: url("images/backgrounds/home-bg.jpeg");
+  background-size: cover;
+}
+
+.location>* {
+  padding: 2rem;
+}
+
+/* Location Page, Header-related elements*/
+
+.location-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-menu {
+  display: flex;
+  gap: 1rem;
+}
+
+.header-search-bar {
+  display: flex;
+  background-color: rgba(15, 15, 15, 0.5);
+  padding: 0.25rem 0.5rem;
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+}
+
+.header-search-bar:focus-within {
+  outline: 2px solid #005fcc;
+  background-color: rgba(15, 15, 15, 0.75);
+}
+
+.header-search-bar__input {
+  font-size: 1rem;
+  padding: 0.25rem;
+  background-color: transparent;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+}
+
+.header-search-bar__button {
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  border: none;
+}
+
+.header-search-bar__button:hover {
+  cursor: pointer;
+}
+
+.header-search-bar__input::placeholder {
+  color: #aaa;
+}
+
+.header-search-bar__input:focus {
+  outline: none;
+}
+
+.header-menu__button {
+  min-width: 35px;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+  cursor: pointer;
+  background-color: rgba(15, 15, 15, 0.5);
+  color: #fff;
+  font-weight: bold;
+  font-family: var(--default-font);
+}
+
+.header-menu__button:hover {
+  background-color: rgba(15, 15, 15, 0.75);
+}
+
+/* Location Page, Main-related elements */
+
+.location-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.location-info {
+  display: grid;
+  gap: 1rem;
+  background-color: rgba(15, 15, 15, 0.75);
+  width: 800px;
+  text-align: center;
+  padding: 2rem;
+  border-radius: 8px;
+  -webkit-border-radius: 8px;
+  -moz-border-radius: 8px;
+  -ms-border-radius: 8px;
+  -o-border-radius: 8px;
+}
+
+.location-conditions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+}
+
+.location-conditions>*:first-child {
+  margin-bottom: 1rem;
+}
+
+.location-conditions>*:last-child {
+  margin-bottom: 1rem;
+}
+
+.location-conditions__icon {
+  display: inline;
+}
+
+.location-conditions__temp {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.location-forecast {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.forecast-card {
+  font-size: 1.1rem;
+}
+
+.forecast-card__icon {
+  width: 50px;
+  height: 50px;
+}
+
+.forecast-card__maxTemp {
+  font-weight: bold;
+}
+
+.forecast-card__minTemp {
+  font-size: 0.95rem;
+}
+
+/* Location Page, Misc-related elements */
+
+.misc-info {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  width: 800px;
+  gap: 1rem;
+  background-color: rgba(15, 15, 15, 0.75);
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+.search-term {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.image-attr {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
 }

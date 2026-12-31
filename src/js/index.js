@@ -5,12 +5,15 @@ import { LocationPageComponent } from "./interface/location-page";
 import { getWeather } from "./logic/weather-api";
 import { processFormSubmission } from "./logic/form-handling";
 import { convertToCelsius, convertToFahrenheit } from "./logic/utility";
+import { createLoadingComponent } from "./interface/loading-overlay";
 
 export let tempMetric = sessionStorage.getItem('tempMetric');
 
 (function () {
+  const html = document.querySelector("html");
   const body = document.querySelector("body");
   const homePageComponent = HomePageComponent();
+  const loadingComponent = createLoadingComponent();
 
   if (!tempMetric) {
     tempMetric = "C";
@@ -57,6 +60,8 @@ export let tempMetric = sessionStorage.getItem('tempMetric');
     if (e.target.closest('.weather-search, .header-search-bar')) {
       const location = processFormSubmission(e.target).location;
 
+      loadingComponent.render(html);
+      loadingComponent.startTimer();
       try {
         const weatherObj = await getWeather(location);
         console.log(weatherObj);
@@ -72,6 +77,13 @@ export let tempMetric = sessionStorage.getItem('tempMetric');
         throw new Error("HomePageComponent Error: Unable to retrieve weatherObj");
       } catch (err) {
         console.error(err);
+      }
+      finally {
+        loadingComponent.stopTimer();
+        setTimeout(() => {
+          loadingComponent.resetTimer();
+          loadingComponent.remove();
+        }, 1000);
       }
       return;
     }
